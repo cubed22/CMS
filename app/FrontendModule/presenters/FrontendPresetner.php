@@ -388,7 +388,7 @@ class FrontendPresenter extends Nette\Application\UI\Presenter
      * Create CSS loader component for frontend assets.
      *
      * @param array|null $cssFiles
-     * @return \WebLoader\Nette\CssLoader
+     * @return \App\Compatibility\CssLoader
      */
     protected function createComponentCss($cssFiles = null)
     {
@@ -409,10 +409,10 @@ class FrontendPresenter extends Nette\Application\UI\Presenter
         $compiler = \WebLoader\Compiler::createCssCompiler($files, $contentTmpDir);
 
         $compiler->addFilter(function ($code) {
-            return \CssMin::minify($code);
+            return (new \MatthiasMullie\Minify\CSS($code))->minify();
         });
 
-        $control = new \WebLoader\Nette\CssLoader($compiler, $this->getHttpRequest()->getUrl()->getBasePath() . 'www/frontend/cache');
+        $control = new \App\Compatibility\CssLoader($compiler, $this->getHttpRequest()->getUrl()->getBasePath() . 'www/frontend/cache');
         $control->setMedia('screen');
 
         return $control;

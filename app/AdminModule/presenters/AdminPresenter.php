@@ -388,9 +388,9 @@ class AdminPresenter extends Presenter
     /**
      * Create the admin CSS loader component.
      *
-     * @return \WebLoader\Nette\CssLoader
+     * @return \App\Compatibility\CssLoader
      */
-    protected function createComponentAdminCss(): \WebLoader\Nette\CssLoader
+    protected function createComponentAdminCss(): \App\Compatibility\CssLoader
     {
         $wwwDir = './www/admin/css';
         $contentTmpDir = './www/admin/cache';
@@ -403,10 +403,10 @@ class AdminPresenter extends Presenter
         $compiler = \WebLoader\Compiler::createCssCompiler($files, $contentTmpDir);
 
         $compiler->addFilter(function ($code) {
-            return \CssMin::minify($code);
+            return (new \MatthiasMullie\Minify\CSS($code))->minify();
         });
 
-        $control = new \WebLoader\Nette\CssLoader($compiler, $this->getHttpRequest()->getUrl()->basePath . 'www/admin/cache');
+        $control = new \App\Compatibility\CssLoader($compiler, $this->getHttpRequest()->getUrl()->basePath . 'www/admin/cache');
         $control->setMedia('screen');
 
         return $control;
