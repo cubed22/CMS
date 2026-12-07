@@ -24,7 +24,8 @@
 		"comgate/sdk": "^1.0",
 		"ublaboo/datagrid": "^6.10",
 		"janmarek/webloader": "^2.0",
-		"natxet/cssmin": "^3.0"
+		"natxet/cssmin": "^3.0",
+		"enyo/dropzone": "^5.9"
 	},
 	"require-dev": {
 		"nette/tester": "^2.3",

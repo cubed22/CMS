@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="{$basePath}/www/admin/css/select2.min.css">
   <link rel="stylesheet" href="{$basePath}/www/admin/css/uikit.css">
   <link rel="stylesheet" href="{$basePath}/www/frontend/css/leaflet.css">
+  <link rel="stylesheet" href="{$basePath}/vendor/enyo/dropzone/dist/dropzone.css">
+  <link rel="stylesheet" href="{$basePath}/www/admin/css/dropzone-custom.css">
 
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/css/all.min.css">
 
@@ -71,6 +73,7 @@
 	</div>
 
 	{block scripts}
+    <script src="{$basePath}/vendor/enyo/dropzone/dist/dropzone.js"></script>
     <script src="{$basePath}/www/admin/js/admin.js"></script>
     <script src="{$basePath}/www/admin/js/flatpickr/flatpickr.min.js"></script>
     <script src="{$basePath}/www/admin/js/flatpickr/flatpickr.l10n.cs.js"></script>
@@ -87,6 +90,7 @@
     <script src="{$basePath}/www/admin/js/nette.ajax.js"></script>
     <script src="{$basePath}/www/admin/js/select2.min.js"></script>
     <script src="{$basePath}/www/admin/js/datagrid.js"></script>
+    <script src="{$basePath}/www/admin/js/dropzone-universal.js"></script>
     <script>
         $(function () {
           $.nette.init();
@@ -103,6 +107,7 @@
 	{/block}
 
   {include "./_scripts/@wysiwyg-init.latte"}
+
   
 </body>
 </html>
